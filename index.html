@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vegetables & Micronutrients</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7f8;
+      padding: 30px;
+      color: #333;
+    }
+
+    h1 {
+      text-align: center;
+      color: #2e7d32;
+    }
+
+    .search-container {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    input[type="text"] {
+      width: 50%;
+      padding: 10px;
+      font-size: 16px;
+      border: 2px solid #4caf50;
+      border-radius: 5px;
+      outline: none;
+    }
+
+    table {
+      width: 80%;
+      margin: 0 auto;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #4caf50;
+      color: white;
+    }
+
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+
+    @media (max-width: 600px) {
+      input[type="text"] {
+        width: 90%;
+      }
+
+      table {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Vegetables & Their Micronutrients</h1>
+
+  <div class="search-container">
+    <input type="text" id="searchInput" placeholder="Search for a vegetable..." onkeyup="filterTable()" />
+  </div>
+
+  <table id="veggieTable">
+    <thead>
+      <tr>
+        <th>Vegetable</th>
+        <th>Micronutrients</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Spinach</td>
+        <td>Iron, Vitamin K, Magnesium, Folate</td>
+      </tr>
+      <tr>
+        <td>Carrot</td>
+        <td>Vitamin A, Beta-carotene, Potassium</td>
+      </tr>
+      <tr>
+        <td>Broccoli</td>
+        <td>Vitamin C, Vitamin K, Calcium</td>
+      </tr>
+      <tr>
+        <td>Kale</td>
+        <td>Vitamin K, Vitamin C, Manganese</td>
+      </tr>
+      <tr>
+        <td>Sweet Potato</td>
+        <td>Vitamin A, Vitamin B6, Potassium</td>
+      </tr>
+      <tr>
+        <td>Tomato</td>
+        <td>Vitamin C, Lycopene, Potassium</td>
+      </tr>
+      <tr>
+        <td>Beetroot</td>
+        <td>Folate, Manganese, Potassium</td>
+      </tr>
+      <tr>
+        <td>Peas</td>
+        <td>Vitamin K, Manganese, Fiber</td>
+      </tr>
+      <tr>
+        <td>Cauliflower</td>
+        <td>Vitamin C, Vitamin K, Folate</td>
+      </tr>
+      <tr>
+        <td>Bell Pepper</td>
+        <td>Vitamin C, Vitamin B6, Folate</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <script>
+    function filterTable() {
+      const input = document.getElementById("searchInput");
+      const filter = input.value.toLowerCase();
+      const table = document.getElementById("veggieTable");
+      const tr = table.getElementsByTagName("tr");
+
+      for (let i = 1; i < tr.length; i++) {
+        const td = tr[i].getElementsByTagName("td")[0];
+        if (td) {
+          const textValue = td.textContent || td.innerText;
+          if (textValue.toLowerCase().indexOf(filter) > -1) {
+            tr[i].style.display = "";
+          } else {
+            tr[i].style.display = "none";
+          }
+        }
+      }
+    }
+  </script>
+</body>
+</html>
